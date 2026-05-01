@@ -1,0 +1,56 @@
+Here's your startup sequence — order matters:
+
+**Step 1 — Start Ollama**
+Ollama usually starts automatically, but verify:
+```bash
+ollama ps
+```
+If nothing shows, start it:
+```bash
+ollama serve
+```
+
+**Step 2 — Start Docker Desktop**
+Open Docker Desktop from your applications. Wait for it to fully load.
+
+**Step 3 — Start Qdrant container**
+```bash
+docker start qdrant
+```
+Verify it's running:
+```bash
+curl http://localhost:6333
+```
+
+**Step 4 — Start Open WebUI container**
+```bash
+docker start open-webui
+```
+
+**Step 5 — Activate your virtual environment**
+```bash
+cd ~/python/ragChatbot
+source .venv/bin/activate
+```
+
+**Step 6 — Start FastAPI**
+```bash
+uvicorn api:app --host 0.0.0.0 --port 8000 --reload
+```
+
+**That's it!** You don't need to run `ingestion.py` again — your PDFs are already stored in Qdrant persistently.
+
+**Quick checklist to verify everything is up:**
+- Ollama: `ollama ps`
+- Qdrant: `http://localhost:6333/dashboard`
+- Open WebUI: `http://localhost:3000`
+- FastAPI: `http://localhost:8000/docs`
+
+I'd suggest saving this sequence somewhere handy — you'll use it every time!
+
+
+docker start qdrant
+docker start open-webui
+source .venv/bin/activate
+uvicorn api:app --host 0.0.0.0 --port 8000 --reload  # terminal 1
+streamlit run app.py  

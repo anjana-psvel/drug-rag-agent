@@ -1,0 +1,16 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# sensitive
+.env
+
+# data files (PDFs may be proprietary)
+data/
+
+# qdrant local storage
+qdrant_storage/
+
+# streamlit
+.streamlit/
